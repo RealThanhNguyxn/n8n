@@ -83,9 +83,11 @@ export const description = updateDisplayOptions(displayOptions, properties);
 
 export async function execute(this: IExecuteFunctions, i: number): Promise<INodeExecutionData[]> {
 	const file = this.getNodeParameter('fileId', i) as INodeParameterResourceLocator;
-	const fileId = this.getNodeParameter('fileId', i, undefined, {
-		extractValue: true,
-	}) as string;
+	const fileId = (
+		this.getNodeParameter('fileId', i, undefined, {
+			extractValue: true,
+		}) as string
+	)?.trim();
 
 	const options = this.getNodeParameter('options', i, {});
 

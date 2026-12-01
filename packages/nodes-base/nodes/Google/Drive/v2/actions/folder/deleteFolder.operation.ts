@@ -42,9 +42,11 @@ export const description = updateDisplayOptions(displayOptions, properties);
 export async function execute(this: IExecuteFunctions, i: number): Promise<INodeExecutionData[]> {
 	const returnData: INodeExecutionData[] = [];
 
-	const folderId = this.getNodeParameter('folderNoRootId', i, undefined, {
-		extractValue: true,
-	}) as string;
+	const folderId = (
+		this.getNodeParameter('folderNoRootId', i, undefined, {
+			extractValue: true,
+		}) as string
+	)?.trim();
 
 	const deletePermanently = this.getNodeParameter('options.deletePermanently', i, false) as boolean;
 

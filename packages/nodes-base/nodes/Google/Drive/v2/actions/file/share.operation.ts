@@ -32,9 +32,11 @@ export const description = updateDisplayOptions(displayOptions, properties);
 export async function execute(this: IExecuteFunctions, i: number): Promise<INodeExecutionData[]> {
 	const returnData: INodeExecutionData[] = [];
 
-	const fileId = this.getNodeParameter('fileId', i, undefined, {
-		extractValue: true,
-	}) as string;
+	const fileId = (
+		this.getNodeParameter('fileId', i, undefined, {
+			extractValue: true,
+		}) as string
+	)?.trim();
 
 	const permissions = this.getNodeParameter('permissionsUi', i) as IDataObject;
 

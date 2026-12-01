@@ -25,9 +25,11 @@ export const description = updateDisplayOptions(displayOptions, properties);
 export async function execute(this: IExecuteFunctions, i: number): Promise<INodeExecutionData[]> {
 	const returnData: INodeExecutionData[] = [];
 
-	const driveId = this.getNodeParameter('driveId', i, undefined, {
-		extractValue: true,
-	}) as string;
+	const driveId = (
+		this.getNodeParameter('driveId', i, undefined, {
+			extractValue: true,
+		}) as string
+	)?.trim();
 
 	await googleApiRequest.call(this, 'DELETE', requestPath`/drive/v3/drives/${driveId}`);
 
